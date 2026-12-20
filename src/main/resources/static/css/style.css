@@ -1,0 +1,170 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    color: #263238;
+    line-height: 1.6;
+}
+
+.navbar {
+    background: #173b57;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    color: #70d6c2;
+}
+
+.hero {
+    padding: 80px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    background: #e6f0f5;
+}
+
+.hero-text {
+    max-width: 600px;
+}
+
+.hero-text h1 {
+    font-size: 38px;
+    margin: 15px 0;
+}
+
+.hero-text h1 span {
+    color: #167c80;
+}
+
+.subtitle {
+    color: #167c80;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero-image img {
+    width: 230px;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 6px solid white;
+}
+
+.btn {
+    display: inline-block;
+    background: #167c80;
+    color: white;
+    padding: 12px 22px;
+    margin-top: 18px;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.section {
+    padding: 65px 10%;
+}
+
+.section h2 {
+    text-align: center;
+    color: #173b57;
+    margin-bottom: 30px;
+    font-size: 28px;
+}
+
+.education-card,
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+    margin-bottom: 18px;
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card h3 {
+    color: #167c80;
+    margin-bottom: 10px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 600px;
+    margin-top: 20px;
+}
+
+input, textarea {
+    padding: 13px;
+    border: 1px solid #ccd5dd;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+footer {
+    background: #173b57;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+@media (max-width: 700px) {
+    .navbar {
+        flex-direction: column;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 50px 7%;
+    }
+
+    .hero-text h1 {
+        font-size: 28px;
+    }
+
+    .section {
+        padding: 45px 7%;
+    }
+
+    .hero-image img {
+        width: 180px;
+        height: 180px;
+    }
+}

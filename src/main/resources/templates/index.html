@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Pribadi</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <h2>MyPortfolio</h2>
+
+        <div class="nav-links">
+            <a href="#profil">Profil</a>
+            <a href="#pendidikan">Pendidikan</a>
+            <a href="#keahlian">Keahlian</a>
+            <a href="#proyek">Proyek</a>
+            <a href="#kontak">Kontak</a>
+        </div>
+    </nav>
+</header>
+
+<main>
+
+    <!-- PROFIL -->
+    <section id="profil" class="hero">
+        <div class="hero-text">
+            <p class="subtitle">SELAMAT DATANG DI PORTOFOLIO SAYA</p>
+
+            <h1>
+                Halo, saya
+                <span th:text="${profile.nama}">Nama Mahasiswa</span>
+            </h1>
+
+            <h3 th:text="${profile.programStudi}">
+                Program Studi
+            </h3>
+
+            <p th:text="${profile.deskripsi}">
+                Deskripsi singkat tentang diri saya.
+            </p>
+
+            <p>
+                NIM:
+                <span th:text="${profile.nim}">NIM</span>
+            </p>
+
+            <a href="#proyek" class="btn">Lihat Proyek</a>
+        </div>
+
+        <div class="hero-image">
+    <img th:src="${profile.foto}" alt="Foto Profil">
+        </div>
+    </section>
+
+    <!-- PENDIDIKAN -->
+    <section id="pendidikan" class="section">
+        <h2>Riwayat Pendidikan</h2>
+
+        <div class="education-card">
+            <h3>Politeknik Kelapa Sawit Citra Widya Edukasi</h3>
+            <p>Program Studi: TPTP</p>
+            <p>Pendidikan tinggi / perkuliahan</p>
+        </div>
+
+        <div class="education-card">
+            <h3>Pendidikan Menengah</h3>
+            <p>Isi nama SMA/SMK kamu di sini.</p>
+        </div>
+    </section>
+
+    <!-- KEAHLIAN -->
+    <section id="keahlian" class="section">
+        <h2>Keahlian Saya</h2>
+
+        <div class="card-container">
+            <div class="card" th:each="skill : ${skills}">
+                <h3 th:text="${skill.nama}">Nama Skill</h3>
+                <p th:text="${skill.tingkat}">Tingkat</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROYEK -->
+    <section id="proyek" class="section">
+        <h2>Proyek Saya</h2>
+
+        <div class="card-container">
+            <div class="card" th:each="project : ${projects}">
+                <h3 th:text="${project.judul}">Judul Proyek</h3>
+
+                <p th:text="${project.deskripsi}">
+                    Deskripsi proyek
+                </p>
+
+                <p>
+                    Teknologi:
+                    <span th:text="${project.teknologi}">Teknologi</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- KONTAK -->
+    <section id="kontak" class="section">
+        <h2>Hubungi Saya</h2>
+
+        <p>
+            Email:
+            <a th:href="'mailto:' + ${profile.email}"
+               th:text="${profile.email}">
+                email@example.com
+            </a>
+        </p>
+
+        <p>
+            GitHub:
+            <a th:href="${profile.github}"
+               th:text="${profile.github}">
+                GitHub
+            </a>
+        </p>
+
+        <h3>Kirim Pesan</h3>
+
+        <form th:action="@{/contact}"
+              th:object="${contactMessage}"
+              method="post">
+
+            <input type="text"
+                   th:field="*{nama}"
+                   placeholder="Nama lengkap"
+                   required>
+
+            <input type="email"
+                   th:field="*{email}"
+                   placeholder="Alamat email"
+                   required>
+
+            <textarea th:field="*{pesan}"
+                      placeholder="Tulis pesan kamu"
+                      required></textarea>
+
+            <button type="submit" class="btn">
+                Kirim Pesan
+            </button>
+        </form>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Portofolio Pribadi. Dibuat dengan Spring Boot.</p>
+</footer>
+
+</body>
+</html>
