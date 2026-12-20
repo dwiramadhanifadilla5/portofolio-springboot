@@ -1,12 +1,18 @@
 package com.portofolio.fadilla.model;
+import jakarta.validation.constraints.NotBlank;
 
 public class Project {
 
-    private Long id;
-    private String judul;
-    private String deskripsi;
-    private String teknologi;
+private Long id;
 
+@NotBlank
+private String judul;
+
+@NotBlank
+private String deskripsi;
+
+@NotBlank
+private String teknologi;
     public Project() {
     }
 

@@ -59,7 +59,7 @@ public class ApiController {
     // Menambahkan proyek baru
     @PostMapping("/projects")
     public ResponseEntity<Project> addProject(
-            @RequestBody Project project) {
+        @Valid @RequestBody Project project) {
 
         Project newProject =
                 portofolioService.addProject(project);
@@ -108,6 +108,13 @@ public class ApiController {
                         "message",
                         "Pesan berhasil dikirim"
                 ));
+    }
+        // Menampilkan semua pesan kontak
+    @GetMapping("/contact")
+    public ResponseEntity<List<ContactMessage>> getContacts() {
+        return ResponseEntity.ok(
+                portofolioService.getMessages()
+        );
     }
 }
 
