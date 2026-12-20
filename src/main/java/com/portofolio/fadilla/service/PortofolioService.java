@@ -18,7 +18,7 @@ public class PortofolioService {
     private final Profile profile = new Profile(
     "Fadilla Dwi Ramadhani",
     "202515023",
-    "Teknologi Rekayasa Perangkat Lunak",
+    "Teknologi Rekayasa Perangkat Lunak (TRPL)",
     "/images/profile.jpg",
     "Saya adalah mahasiswa yang tertarik pada teknologi dan pengembangan aplikasi web.",
     "dwiramadhanifadilla5@gmail.com",
