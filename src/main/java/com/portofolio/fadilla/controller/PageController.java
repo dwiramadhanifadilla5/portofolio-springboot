@@ -1,3 +1,4 @@
+
 package com.portofolio.fadilla.controller;
 
 import com.portofolio.fadilla.model.ContactMessage;
@@ -8,9 +9,7 @@ import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.*;
 
 @Controller
 public class PageController {
@@ -21,49 +20,75 @@ public class PageController {
         this.portofolioService = portofolioService;
     }
 
-    // Menampilkan halaman utama
+    // HALAMAN HOME
     @GetMapping("/")
     public String home(Model model) {
-
-        model.addAttribute("profile",
-                portofolioService.getProfile());
-
-        model.addAttribute("skills",
-                portofolioService.getSkills());
-
-        model.addAttribute("projects",
-                portofolioService.getProjects());
-
-        model.addAttribute("contactMessage",
-                new ContactMessage());
-
+        model.addAttribute("profile", portofolioService.getProfile());
+        model.addAttribute("skills", portofolioService.getSkills());
+        model.addAttribute("projects", portofolioService.getProjects());
+        model.addAttribute("contactMessage", new ContactMessage());
         return "index";
     }
 
-    // Memproses formulir kontak
+    // HALAMAN ABOUT
+    @GetMapping("/about")
+    public String about(Model model) {
+        model.addAttribute("profile", portofolioService.getProfile());
+        return "about";
+    }
+
+    // HALAMAN SKILLS
+    @GetMapping("/skills")
+    public String skills(Model model) {
+        model.addAttribute("skills", portofolioService.getSkills());
+        return "skills";
+    }
+
+    // HALAMAN PROJECTS
+    @GetMapping("/projects")
+    public String projects(Model model) {
+        model.addAttribute("projects", portofolioService.getProjects());
+        return "projects";
+    }
+
+    // DETAIL PROJECT
+    @GetMapping("/projects/{id}")
+    public String projectDetail(@PathVariable Long id, Model model) {
+        var project = portofolioService.getProjectById(id);
+
+        if (project.isEmpty()) {
+            return "redirect:/projects";
+        }
+
+        model.addAttribute("project", project.get());
+        return "projectdetail";
+    }
+
+    // HALAMAN CONTACT
+    @GetMapping("/contact")
+    public String contact(Model model) {
+        model.addAttribute("profile", portofolioService.getProfile());
+        model.addAttribute("contactMessage", new ContactMessage());
+        model.addAttribute("contactMessages", portofolioService.getMessages());
+        return "contact";
+    }
+
+    // PROSES KIRIM PESAN
     @PostMapping("/contact")
-    public String contact(
+    public String sendContact(
             @Valid @ModelAttribute("contactMessage")
             ContactMessage contactMessage,
             BindingResult result,
             Model model) {
 
         if (result.hasErrors()) {
-
-            model.addAttribute("profile",
-                    portofolioService.getProfile());
-
-            model.addAttribute("skills",
-                    portofolioService.getSkills());
-
-            model.addAttribute("projects",
-                    portofolioService.getProjects());
-
-            return "index";
+            model.addAttribute("profile", portofolioService.getProfile());
+            model.addAttribute("contactMessages", portofolioService.getMessages());
+            return "contact";
         }
 
         portofolioService.addContactMessage(contactMessage);
 
-        return "redirect:/?success";
+        return "redirect:/contact?success";
     }
 }

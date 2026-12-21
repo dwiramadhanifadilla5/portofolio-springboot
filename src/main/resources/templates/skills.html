@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills | Fadilla</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        .skills-category {
+            background: white;
+            padding: 22px 25px;
+            border-radius: 15px;
+            border: 1px solid #eee7f8;
+            margin-bottom: 15px;
+        }
+
+        .skills-category h2 {
+            color: #51327e;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .skills-category p {
+            color: #887d98;
+            font-size: 12px;
+            margin-bottom: 14px;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .skill-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f5f0fb;
+            color: #51327e;
+            padding: 8px 13px;
+            border-radius: 8px;
+            font-size: 12px;
+            border: 1px solid #eadff6;
+        }
+
+        .skill-item span {
+            color: #887d98;
+            font-size: 10px;
+        }
+
+        .skill-number {
+            color: #a98bd0;
+            margin-right: 5px;
+        }
+
+        .skills-note {
+            color: #756c85;
+            font-size: 12px;
+            margin-top: 22px;
+            padding: 18px 22px;
+            background: #eee6fa;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="main-content">
+
+    <section class="page-header">
+        <span class="hello">What I can do</span>
+        <h1>My Skills</h1>
+        <p>Kemampuan dan keterampilan yang saya pelajari dan kembangkan.</p>
+    </section>
+
+    <!-- 1. PROGRAMMING -->
+    <section class="skills-category">
+        <h2><span class="skill-number">01.</span> Programming & Web Development</h2>
+        <p>Keahlian dalam pemrograman dan pengembangan website.</p>
+
+        <div class="skill-list">
+            <div class="skill-item" th:each="s : ${skills}"
+                 th:if="${s.nama == 'HTML & CSS'
+                 or s.nama == 'Java'
+                 or s.nama == 'PHP'
+                 or s.nama == 'Spring Boot'
+                 or s.nama == 'MySQL'}">
+                <strong th:text="${s.nama}">Skill</strong>
+                <span th:text="${s.tingkat}">Dasar</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. DESIGN -->
+    <section class="skills-category">
+        <h2><span class="skill-number">02.</span> Design & Creativity</h2>
+        <p>Keahlian dalam desain dan kreativitas digital.</p>
+
+        <div class="skill-list">
+            <div class="skill-item" th:each="s : ${skills}"
+                 th:if="${s.nama == 'Figma dan UI/UX'}">
+                <strong th:text="${s.nama}">Skill</strong>
+                <span th:text="${s.tingkat}">Dasar</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. OFFICE -->
+    <section class="skills-category">
+        <h2><span class="skill-number">03.</span> Office & Data Management</h2>
+        <p>Keahlian dalam pengolahan dokumen dan data.</p>
+
+        <div class="skill-list">
+            <div class="skill-item" th:each="s : ${skills}"
+                 th:if="${s.nama == 'Microsoft Word'
+                 or s.nama == 'Microsoft Excel'
+                 or s.nama == 'Pengolahan Data'}">
+                <strong th:text="${s.nama}">Skill</strong>
+                <span th:text="${s.tingkat}">Dasar</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. NETWORKING -->
+    <section class="skills-category">
+        <h2><span class="skill-number">04.</span> Networking</h2>
+        <p>Pengetahuan dasar mengenai jaringan komputer.</p>
+
+        <div class="skill-list">
+            <div class="skill-item" th:each="s : ${skills}"
+                 th:if="${s.nama == 'Jaringan Komputer'}">
+                <strong th:text="${s.nama}">Skill</strong>
+                <span th:text="${s.tingkat}">Dasar</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. SOFT SKILLS -->
+    <section class="skills-category">
+        <h2><span class="skill-number">05.</span> Soft Skills</h2>
+        <p>Kemampuan pribadi dan kerja sama dalam lingkungan kerja.</p>
+
+        <div class="skill-list">
+            <div class="skill-item" th:each="s : ${skills}"
+                 th:if="${s.nama == 'Komunikasi'
+                 or s.nama == 'Kerja Sama Tim'
+                 or s.nama == 'Manajemen Waktu'
+                 or s.nama == 'Tanggung Jawab'}">
+                <strong th:text="${s.nama}">Skill</strong>
+                <span th:text="${s.tingkat}">Baik</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="skills-note">
+        Saya akan terus belajar dan mengembangkan kemampuan
+        untuk meningkatkan pengetahuan serta pengalaman saya.
+    </div>
+
+</main>
+
+</body>
+</html>

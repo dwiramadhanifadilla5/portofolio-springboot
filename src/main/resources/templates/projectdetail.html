@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Project | Fadilla</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="main-content">
+    <section class="page-header">
+        <span class="hello">Project details</span>
+        <h1>Detail Project</h1>
+        <p>Informasi lebih lanjut mengenai project yang saya kerjakan.</p>
+    </section>
+
+    <section class="page-card detail-page">
+        <div class="project-icon detail-icon">💻</div>
+
+        <div class="detail-content">
+            <h2 th:text="${project.judul}">Judul Project</h2>
+
+            <h3>Deskripsi Project</h3>
+            <p th:text="${project.deskripsi}">
+                Penjelasan project.
+            </p>
+
+            <h3>Teknologi yang Digunakan</h3>
+            <span class="tech-tag"
+                  th:text="${project.teknologi}">
+                Teknologi
+            </span>
+
+            <div class="detail-note">
+                <strong>Catatan:</strong>
+                <p>
+                    Halaman ini berisi informasi project berdasarkan
+                    data yang sudah dimasukkan ke dalam portofolio.
+                    Penjelasan fitur dan dokumentasi dapat ditambahkan
+                    sesuai perkembangan project.
+                </p>
+            </div>
+
+            <a th:href="@{/projects}" class="btn">
+                ← Kembali ke Projects
+            </a>
+        </div>
+    </section>
+</main>
+
+</body>
+</html>

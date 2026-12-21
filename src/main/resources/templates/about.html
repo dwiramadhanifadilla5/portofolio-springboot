@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Fadilla</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        /* ABOUT PROFILE */
+        .about-page {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            align-items: center;
+            gap: 30px;
+            padding: 30px;
+            background: #ffffff;
+            border-radius: 18px;
+            border: 1px solid #eee7f8;
+            margin-bottom: 25px;
+        }
+
+        /* FOTO PROFIL */
+        .about-avatar {
+            width: 160px;
+            height: 190px;
+            margin: auto;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 5px solid #f0e8fa;
+            box-shadow: 0 6px 18px rgba(65,40,95,0.10);
+        }
+
+        .about-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        /* INFORMASI PROFIL */
+        .about-description h2 {
+            color: #51327e;
+            font-size: 23px;
+            margin-bottom: 5px;
+        }
+
+        .about-description h3 {
+            color: #9169c5;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .about-description > p {
+            color: #756c85;
+            font-size: 13px;
+            line-height: 1.9;
+            margin-bottom: 18px;
+        }
+
+        /* DATA PROFIL */
+        .profile-data {
+            background: #f7f3fc;
+            padding: 15px 18px;
+            border-radius: 11px;
+        }
+
+        .profile-data p {
+            color: #645777;
+            font-size: 12px;
+            margin: 6px 0;
+        }
+
+        .profile-data strong {
+            color: #51327e;
+            display: inline-block;
+            min-width: 65px;
+        }
+
+        /* RIWAYAT PENDIDIKAN */
+        .timeline-item {
+            position: relative;
+            display: flex;
+            gap: 15px;
+            padding: 12px 0 18px 22px;
+            border-left: 2px solid #d9c7ef;
+            margin-left: 7px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -7px;
+            top: 17px;
+            width: 12px;
+            height: 12px;
+            background: #9169c5;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 0 0 2px #d9c7ef;
+        }
+
+        .timeline-item h3 {
+            color: #51327e;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .timeline-item p {
+            color: #756c85;
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        .timeline-item small {
+            color: #987eb8;
+            font-size: 11px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .about-page {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 22px;
+                gap: 20px;
+            }
+
+            .about-avatar {
+                width: 140px;
+                height: 165px;
+            }
+
+            .about-description h2 {
+                font-size: 20px;
+            }
+
+            .profile-data {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="main-content">
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+        <span class="hello">Get to know me</span>
+        <h1>About Me</h1>
+        <p>Kenali lebih dekat tentang diri dan perjalanan pendidikan saya.</p>
+    </section>
+
+    <!-- PROFILE -->
+    <section class="page-card about-page">
+
+        <div class="about-avatar">
+            <img th:src="${profile.foto}" alt="Foto Fadilla">
+        </div>
+
+        <div class="about-description">
+
+            <h2 th:text="${profile.nama}">
+                Fadilla Dwi Ramadhani
+            </h2>
+
+            <h3 th:text="${profile.programStudi}">
+                Program Studi
+            </h3>
+
+            <p th:text="${profile.deskripsi}">
+                Deskripsi diri
+            </p>
+
+            <div class="profile-data">
+
+                <p>
+                    <strong>NIM:</strong>
+                    <span th:text="${profile.nim}">NIM</span>
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    <span th:text="${profile.email}">Email</span>
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- RIWAYAT PENDIDIKAN -->
+    <section class="page-card">
+
+        <h2>Riwayat Pendidikan</h2>
+
+        <div class="timeline-item">
+            <span class="timeline-dot"></span>
+
+            <div>
+                <h3>Politeknik Kelapa Sawit Citra Widya Edukasi</h3>
+                <p>Teknik Rekayasa Perangkat Lunak (TRPL)</p>
+                <small>2025 – Sekarang</small>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <span class="timeline-dot"></span>
+
+            <div>
+                <h3>SMA Unggulan Al Azhar Medan</h3>
+                <p>Pendidikan Menengah Atas</p>
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

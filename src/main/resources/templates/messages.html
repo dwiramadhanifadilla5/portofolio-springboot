@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inbox Pesan | Fadilla</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            font-family: Arial, sans-serif;
+            background: #f7f4fb;
+            color: #302344;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .header {
+            background: #493267;
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin: 0 0 10px;
+        }
+
+        .header p {
+            margin: 0;
+            color: #e5d9f2;
+        }
+
+        .message-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 18px;
+            border-radius: 14px;
+            border: 1px solid #e9e1f1;
+            box-shadow: 0 4px 12px rgba(60, 40, 80, 0.06);
+        }
+
+        .message-card h3 {
+            margin: 0 0 8px;
+            color: #493267;
+        }
+
+        .email {
+            color: #8868ad;
+            margin-bottom: 18px;
+        }
+
+        .message-text {
+            line-height: 1.7;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .empty {
+            background: white;
+            padding: 35px;
+            text-align: center;
+            border-radius: 14px;
+            color: #786b85;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: #694b91;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            color: #38234f;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <h1>Inbox Pesan</h1>
+            <p>Pesan yang dikirim melalui website portofolio Fadilla.</p>
+        </div>
+
+        <div th:if="${#lists.isEmpty(messages)}" class="empty">
+            <h3>Belum Ada Pesan</h3>
+            <p>Pesan dari pengunjung website akan muncul di sini.</p>
+        </div>
+
+        <div th:each="message, iter : ${messages}" class="message-card">
+
+            <h3 th:text="${message.nama}">Nama Pengirim</h3>
+
+            <div class="email" th:text="${message.email}">
+                email@example.com
+            </div>
+
+            <div class="message-text" th:text="${message.pesan}">
+                Isi pesan pengunjung
+            </div>
+
+        </div>
+
+        <a th:href="@{/}" class="back-link">← Kembali ke Home</a>
+
+    </div>
+
+</body>
+</html>

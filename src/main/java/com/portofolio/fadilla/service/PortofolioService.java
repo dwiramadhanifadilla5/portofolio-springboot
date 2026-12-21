@@ -22,31 +22,47 @@ public class PortofolioService {
     "/images/profile.jpg",
     "Saya adalah mahasiswa yang tertarik pada teknologi dan pengembangan aplikasi web.",
     "dwiramadhanifadilla5@gmail.com",
-     "https://github.com/dwiramadbanifadilla5"
+     "https://github.com/dwiramadhanifadilla5/portofolio-springboot"
 );
 
+    
     // Data keahlian
     private final List<Skill> skills = new ArrayList<>(List.of(
-        new Skill("HTML", "Menengah"),
-        new Skill("CSS", "Menengah"),
+        new Skill("HTML & CSS", "Dasar"),
         new Skill("Java", "Dasar"),
-        new Skill("Microsoft Office", "Menengah"),
-        new Skill("Database", "Dasar")
+        new Skill("PHP", "Dasar"),
+        new Skill("Spring Boot", "Dasar"),
+        new Skill("MySQL", "Dasar"),
+        new Skill("Figma dan UI/UX", "Dasar"),
+        new Skill("Microsoft Word", "Baik"),
+        new Skill("Microsoft Excel", "Dasar"),
+        new Skill("Pengolahan Data", "Dasar"),
+        new Skill("Jaringan Komputer", "Dasar"),
+        new Skill("Komunikasi", "Baik"),
+        new Skill("Kerja Sama Tim", "Baik"),
+        new Skill("Manajemen Waktu", "Baik"),
+        new Skill("Tanggung Jawab", "Baik")
     ));
 
+
+    
     // Data proyek
     private final List<Project> projects = new ArrayList<>(List.of(
-        new Project(1L, "Website Portofolio",
-            "Website pribadi untuk menampilkan profil dan kemampuan.",
-            "HTML, CSS, Java"),
+        new Project(1L, "SAWITRA",
+            "Konsep desain UI/UX aplikasi sistem informasi perkebunan kelapa sawit yang mencakup data panen, lahan, dan pekerja.",
+            "Figma, UI/UX, Design Thinking"),
 
-        new Project(2L, "Sistem Informasi Mahasiswa",
-            "Aplikasi untuk mengelola data mahasiswa.",
-            "Java, Spring Boot"),
+        new Project(2L, "Website Peminjaman Inventaris Kampus",
+            "Pengembangan website untuk membantu proses peminjaman dan pengembalian barang inventaris kampus.",
+            "PHP, MySQL, HTML, CSS"),
 
-        new Project(3L, "Aplikasi Pengolahan Data",
-            "Aplikasi sederhana untuk mengolah data.",
-            "Java, MySQL")
+        new Project(3L, "Aplikasi Inventori Java",
+            "Aplikasi sederhana untuk mengelola data staff dan barang menggunakan konsep pemrograman berorientasi objek.",
+            "Java, OOP, NetBeans"),
+
+        new Project(4L, "Website Portofolio",
+            "Website pribadi untuk menampilkan profil, keahlian, dan hasil pengerjaan proyek.",
+            "Java, Spring Boot, Thymeleaf")
     ));
 
     // Data pesan kontak

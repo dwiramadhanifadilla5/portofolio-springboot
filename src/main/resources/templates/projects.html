@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Fadilla</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        .projects-intro {
+            color: #756c85;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .project-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .project-link {
+            display: block;
+            color: inherit;
+            text-decoration: none;
+            border-radius: 17px;
+            height: 100%;
+        }
+
+        .project-box {
+            background: #ffffff;
+            border: 1px solid #eee7f8;
+            border-radius: 17px;
+            padding: 24px;
+            height: 100%;
+            min-height: 230px;
+            display: flex;
+            flex-direction: column;
+            transition: 0.25s ease;
+        }
+
+        .project-link:hover .project-box {
+            transform: translateY(-5px);
+            border-color: #b99ae9;
+            box-shadow: 0 10px 25px rgba(65, 40, 95, 0.10);
+        }
+
+        .project-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .project-symbol {
+            width: 43px;
+            height: 43px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 12px;
+            background: #eee6fa;
+            color: #7650a8;
+            font-size: 21px;
+        }
+
+        .project-arrow {
+            color: #9169c5;
+            font-size: 20px;
+        }
+
+        .project-box h2 {
+            color: #51327e;
+            font-size: 17px;
+            margin-bottom: 9px;
+        }
+
+        .project-box .project-description {
+            color: #756c85;
+            font-size: 12px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .project-technology {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 18px;
+        }
+
+        .project-technology span {
+            background: #f3edfa;
+            color: #65448e;
+            border: 1px solid #e8ddf4;
+            border-radius: 7px;
+            padding: 6px 10px;
+            font-size: 10px;
+        }
+
+        .project-action {
+            margin-top: auto;
+            padding-top: 13px;
+            border-top: 1px solid #f0eaf7;
+            color: #7650a8;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .project-link:focus-visible {
+            outline: 3px solid #b99ae9;
+            outline-offset: 4px;
+        }
+
+        @media (max-width: 768px) {
+            .project-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="main-content">
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+        <span class="hello">My Work & Experience</span>
+        <h1>My Projects</h1>
+        <p class="projects-intro">
+            Beberapa proyek dan pengalaman yang pernah saya kerjakan
+            selama proses belajar dan mengembangkan kemampuan.
+        </p>
+    </section>
+
+    <!-- PROJECT LIST -->
+    <section class="content-section">
+
+        <div class="project-list">
+
+            <a th:each="project : ${projects}"
+               th:href="@{/projects/{id}(id=${project.id})}"
+               class="project-link"
+               th:aria-label="'Buka detail ' + ${project.judul}">
+
+                <article class="project-box">
+
+                    <div class="project-top">
+                        <div class="project-symbol">✧</div>
+                        <span class="project-arrow">↗</span>
+                    </div>
+
+                    <h2 th:text="${project.judul}">
+                        Judul Project
+                    </h2>
+
+                    <p class="project-description"
+                       th:text="${project.deskripsi}">
+                        Deskripsi project.
+                    </p>
+
+                    <div class="project-technology">
+                        <span th:text="${project.teknologi}">
+                            Teknologi
+                        </span>
+                    </div>
+
+                    <div class="project-action">
+                        View Project →
+                    </div>
+
+                </article>
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- BOTTOM NOTE -->
+    <section class="contact-banner">
+        <div class="contact-icon">✦</div>
+
+        <div>
+            <h2>More Projects Coming Soon</h2>
+            <p>
+                Saya akan terus belajar dan mengembangkan
+                proyek baru untuk menambah pengalaman.
+            </p>
+        </div>
+    </section>
+
+</main>
+
+</body>
+</html>

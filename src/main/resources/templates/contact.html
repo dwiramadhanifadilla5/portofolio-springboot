@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Fadilla</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        .messages-section {
+            margin-top: 30px;
+        }
+
+        .message-item {
+            background: #fff;
+            padding: 20px;
+            margin-top: 15px;
+            border-radius: 12px;
+            border: 1px solid #e8e0f0;
+            box-shadow: 0 3px 10px rgba(60, 40, 80, 0.05);
+        }
+
+        .message-item h3 {
+            color: #493267;
+            margin-bottom: 8px;
+        }
+
+        .message-email {
+            color: #8868ad;
+            margin-bottom: 15px;
+        }
+
+        .message-content {
+            color: #44394f;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .empty-message {
+            padding: 22px;
+            background: #fff;
+            border-radius: 12px;
+            color: #786b85;
+        }
+
+        .message-number {
+            color: #8868ad;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <section class="page-header">
+            <span class="hello">Get in touch</span>
+            <h1>Contact Me</h1>
+            <p>Silakan hubungi saya melalui informasi atau formulir berikut.</p>
+        </section>
+
+        <!-- INFORMASI KONTAK DAN FORMULIR -->
+        <section class="contact-layout">
+
+            <!-- INFORMASI KONTAK -->
+            <div class="page-card">
+                <h2>Informasi Kontak</h2>
+
+                <div class="contact-info-item">
+                    <strong>Email</strong>
+                    <p th:text="${profile.email}">Email</p>
+                </div>
+
+                <div class="contact-info-item">
+                    <strong>GitHub</strong>
+                    <p>
+                        <a th:href="${profile.github}" target="_blank">
+                            Kunjungi GitHub Saya
+                        </a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- FORMULIR KIRIM PESAN -->
+            <div class="page-card">
+                <h2>Kirim Pesan</h2>
+
+                <p class="success-message" th:if="${param.success}">
+                    Pesan berhasil dikirim!
+                </p>
+
+                <form th:action="@{/contact}"
+                      th:object="${contactMessage}"
+                      method="post"
+                      class="contact-form">
+
+                    <label>Nama Lengkap</label>
+                    <input type="text"
+                           th:field="*{nama}"
+                           placeholder="Masukkan nama kamu">
+
+                    <p class="error-message"
+                       th:if="${#fields.hasErrors('nama')}"
+                       th:errors="*{nama}"></p>
+
+                    <label>Email</label>
+                    <input type="email"
+                           th:field="*{email}"
+                           placeholder="Masukkan email kamu">
+
+                    <p class="error-message"
+                       th:if="${#fields.hasErrors('email')}"
+                       th:errors="*{email}"></p>
+
+                    <label>Pesan</label>
+                    <textarea th:field="*{pesan}"
+                              rows="5"
+                              placeholder="Tulis pesan kamu"></textarea>
+
+                    <p class="error-message"
+                       th:if="${#fields.hasErrors('pesan')}"
+                       th:errors="*{pesan}"></p>
+
+                    <button type="submit" class="btn">
+                        Kirim Pesan →
+                    </button>
+
+                </form>
+            </div>
+
+        </section>
+
+        <!-- PESAN MASUK -->
+        <section class="messages-section page-card">
+
+            <h2>Pesan Masuk</h2>
+            <p>Berikut adalah daftar pesan yang dikirim melalui formulir Contact.</p>
+
+            <p>
+                Jumlah pesan:
+                <strong th:text="${contactMessages.size()}">0</strong>
+            </p>
+
+            <!-- JIKA BELUM ADA PESAN -->
+            <div th:if="${contactMessages == null or contactMessages.isEmpty()}"
+                 class="empty-message">
+                Belum ada pesan yang masuk.
+            </div>
+
+            <!-- DAFTAR PESAN -->
+            <div th:each="message, iter : ${contactMessages}"
+                 class="message-item">
+
+                <div class="message-number">
+                    Pesan #<span th:text="${iter.count}">1</span>
+                </div>
+
+                <h3 th:text="${message.nama}">
+                    Nama Pengirim
+                </h3>
+
+                <p class="message-email"
+                   th:text="${message.email}">
+                    Email Pengirim
+                </p>
+
+                <p class="message-content"
+                   th:text="${message.pesan}">
+                    Isi Pesan
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

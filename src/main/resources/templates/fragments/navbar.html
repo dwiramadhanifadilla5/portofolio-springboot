@@ -1,0 +1,46 @@
+
+<nav class="sidebar" th:fragment="navbar">
+
+    <a class="logo" th:href="@{/}">
+        <div class="logo-icon">F</div>
+        <div>
+            <strong>Fadilla.</strong>
+            <small>My Personal Portfolio</small>
+        </div>
+    </a>
+
+    <div class="nav-links">
+
+        <a th:href="@{/}">
+            <span>⌂</span> Home
+        </a>
+
+        <a th:href="@{/about}">
+            <span>♙</span> About
+        </a>
+
+        <a th:href="@{/skills}">
+            <span>✧</span> Skills
+        </a>
+
+        <a th:href="@{/projects}">
+            <span>▣</span> Projects
+        </a>
+
+        <a th:href="@{/contact}">
+            <span>✉</span> Contact
+        </a>
+
+    </div>
+
+    <div class="sidebar-social">
+        <p>Let's Connect</p>
+        <a href="https://github.com/dwiramadhanifadilla5"
+           target="_blank">GitHub ↗</a>
+    </div>
+
+    <div class="sidebar-footer">
+        © 2026 Fadilla Dwi Ramadhani
+    </div>
+
+</nav>
